@@ -32,8 +32,6 @@ export default {
 };
 ```
 
-The `value-no-invalid` rule only checks CSS. It can flag valid Sass expressions in `.scss` files, so we disable it for those files.
-
 ### Tips
 
 #### Linting setup for ongoing projects
