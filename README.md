@@ -113,13 +113,13 @@ default_language_version:
   node: system
 repos:
   - repo: https://github.com/thibaudcolas/pre-commit-stylelint
-    rev: v17.9.0
+    rev: v18.2.0
     hooks:
       - id: stylelint
         files: \.(css|scss)$
         additional_dependencies:
-          - stylelint@17.9.0
-          - '@wagtail/stylelint-config-wagtail@2.0.0'
+          - stylelint@18.2.0
+          - '@wagtail/stylelint-config-wagtail@3.0.0'
 ```
 
 ## Related tools
