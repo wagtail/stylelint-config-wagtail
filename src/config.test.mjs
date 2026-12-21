@@ -94,6 +94,7 @@ describe('config', () => {
   });
 
   it.each([
+    'width: calc(100% - $gap)',
     'background: $color-surface',
     'border: 1px solid theme.$color-border',
     'font: $font-body',

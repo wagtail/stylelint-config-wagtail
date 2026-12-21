@@ -4,6 +4,13 @@ module.exports = {
     'stylelint-config-prettier-scss',
   ],
   plugins: ['stylelint-declaration-strict-value', 'stylelint-order'],
+  overrides: [
+    {
+      files: ['**/*.scss'],
+      // CSS value parsing rejects Sass expressions such as calc(100% - $gap).
+      rules: { 'value-no-invalid': null },
+    },
+  ],
   rules: {
     'block-no-empty': true,
     'color-hex-length': 'short',
