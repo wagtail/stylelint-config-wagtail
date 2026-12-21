@@ -16,12 +16,10 @@
 
 ## Usage
 
-This config requires Stylelint 18 and Node.js 22.22.2 or later on the 22.x line, 24.15.0 or later on the 24.x line, or 26 and above.
-
-Install Stylelint and the config:
+Install stylelint, and the config:
 
 ```sh
-npm install --save-dev stylelint@18 @wagtail/stylelint-config-wagtail
+npm install --save-dev stylelint @wagtail/stylelint-config-wagtail
 ```
 
 Then [configure stylelint to use this config](https://stylelint.io/user-guide/configuration/#extends). As a `stylelint.config.js` or `stylelint.config.mjs` in the root of your project:
@@ -77,7 +75,7 @@ npx skills add wagtail/stylelint-config-wagtail
 Example prompt:
 
 ```text
-Use the upgrading-stylelint skill to upgrade this project from Stylelint 17 to 18, including updating to the compatible stylelint-config-wagtail version. Update dependencies and config as needed, update as much of the styles as you can if safe.
+Use the upgrading-stylelint skill to upgrade this project to the latest Stylelint release and a compatible version of stylelint-config-wagtail. Update dependencies and config as needed, update as much of the styles as you can if safe.
 ```
 
 #### Common CLI flags
@@ -117,13 +115,13 @@ default_language_version:
   node: system
 repos:
   - repo: https://github.com/thibaudcolas/pre-commit-stylelint
-    rev: v18.2.0
+    rev: v17.9.0
     hooks:
       - id: stylelint
         files: \.(css|scss)$
         additional_dependencies:
-          - stylelint@18.2.0
-          - '@wagtail/stylelint-config-wagtail@3.0.0'
+          - stylelint@17.9.0
+          - '@wagtail/stylelint-config-wagtail@2.0.0'
 ```
 
 ## Related tools

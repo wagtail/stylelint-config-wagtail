@@ -49,3 +49,14 @@ Commit hooks to check staged files are set up automatically on `pnpm install`. T
 Done! Verify all is well in GitHub Actions / npm after the publish job ran.
 
 As a last step, you may want to go update a project using this library to check that all is well in a fully separate environment.
+
+## Documentation styleguide
+
+Keep code and documentation changes focused. Avoid needless churn from unrelated reformatting, rewording or updating examples that still work. Review the diff before submitting.
+
+Decide how long the information should stay useful, section by section.
+
+- **Timeless guidance** should make sense across releases. Explain how to use the project without relying on version numbers, dates, other documents or future plans. For example, keep the README’s installation command and example upgrade prompt version-independent.
+- **Time-sensitive guidance** should include the details readers need to act on it. Record versions and migration steps in the changelog. Use the roadmap for plans and link to the relevant proposals or issues. In the README, update compatibility comparisons when support changes and use published, compatible versions in examples that require pins.
+
+Regenerate the README’s rules table with `pnpm run write-rules` when rules change. Review the generated diff separately from the prose.

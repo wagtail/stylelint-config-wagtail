@@ -13,7 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### BREAKING CHANGES
 
-This config now requires Stylelint 18. Check the [Stylelint 18 migration guide](https://stylelint.io/migration-guide/to-18/) for supported Node.js versions and CLI changes.
+This config now requires Stylelint 18 and Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`. See the [Stylelint 18 migration guide](https://stylelint.io/migration-guide/to-18/) for CLI changes.
 
 Stylelint removed `declaration-block-single-line-max-declarations`. Use Prettier to put declarations on separate lines. Remove any disable comments for the deleted rule.
 
