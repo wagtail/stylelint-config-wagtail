@@ -4,6 +4,7 @@
 
 > Shareable stylelint config for CSS and SCSS, following [Wagtail’s code style](https://docs.wagtail.org/en/latest/contributing/ui_guidelines.html).
 
+- [Quality standards](#quality-standards)
 - [Usage](#usage)
 - [Related tools](#related-tools)
   - [Complementary tools](#complementary-tools)
@@ -13,6 +14,18 @@
   - [Install](#install)
   - [Development](#development)
 - [Rules](#rules)
+
+## Quality standards
+
+This config helps contributors write CSS and SCSS that is reliable, easy to change, and usable across a wide range of languages and display settings.
+
+- **Catch stylesheet mistakes early.** Flag invalid or conflicting styles before they cause unexpected behaviour in the browser.
+- **Keep the cascade predictable.** Use consistent naming and limit selector complexity so component styles are easy to find, reuse, and override.
+- **Build on shared design tokens.** Use shared values to keep components consistent and make it easier to customise the interface across a project.
+- **Support both text directions.** Write layouts that adapt to left-to-right and right-to-left languages.
+- **Respect users’ contrast settings.** Preserve the browser’s ability to apply the user’s chosen colours so the interface can adapt to their needs.
+
+Verify these goals in rendered pages as well as in the stylesheet. See [Wagtail’s UI coding guidelines](https://docs.wagtail.org/en/latest/contributing/ui_guidelines.html#css-guidelines) for practical examples.
 
 ## Usage
 
@@ -133,24 +146,21 @@ To get the most out of this config, it is assumed that projects have the followi
 
 ### Alternatives
 
-Other tools can check CSS without Stylelint. The two maintained general-purpose alternatives are [Biome](https://biomejs.dev/linter/css/rules/) (Rust, lints and formats CSS and SCSS in one binary) and ESLint’s official [`@eslint/css`](https://github.com/eslint/css) plugin. They are good substitutes for correctness checks, but not for this config’s conventions — see the table below and the comparison on Biome’s site, which also documents [which of its rules are ported from Stylelint](https://biomejs.dev/linter/css/sources/).
+[Biome](https://biomejs.dev/linter/rules/#css) and ESLint’s official [`@eslint/css`](https://github.com/eslint/css) plugin cover many of the same CSS correctness checks as Stylelint. This config also enforces Wagtail’s BEM class naming, design tokens for values such as spacing and colours, and ordering of variables, at-rules, and declarations.
 
-| Criteria                     | `@wagtail/stylelint-config-wagtail`                                                                             | Biome                                                                                                                             | `@eslint/css`                                                                                    |
-| ---------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
-| Engine and language          | JavaScript, on Stylelint and PostCSS                                                                            | Rust binary                                                                                                                       | JavaScript, on ESLint (with a fork of [CSSTree](https://github.com/csstree/csstree) for parsing) |
-| Current release              | Stylelint 18, ESM-only                                                                                          | 2.6.5 (2.6 added SCSS support)                                                                                                    | 2.0.1 (requires ESLint 9.15+ with flat config)                                                   |
-| CSS rules available to users | ~100 built-in Stylelint rules plus `stylelint-scss`, `stylelint-order` and `stylelint-declaration-strict-value` | 48 CSS rules, 27 recommended by default                                                                                           | 15 rules, 9 recommended by default                                                               |
-| Rules enforced by default    | 72 (listed under [Rules](#rules)), with opinionated values instead of defaults                                  | ~1,000 rules across all languages, ~27 for CSS                                                                                    | ~40 rules across all languages, ~9 for CSS                                                       |
-| Scope, by type               | Correctness and conventions: BEM class names, logical properties, token-only values, ordering                   | Mostly correctness: unknown properties, units, functions; includes a few convention rules (`useLogicalProperties`, `noHexColors`) | Correctness only: unknown properties, duplicate imports, unmatchable selectors                   |
-| SCSS support                 | First-class, via `stylelint-scss`                                                                               | Added in v2.6; loops and mixins are not fully covered                                                                             | None; CSS only (custom syntax can be registered)                                                 |
-| Formatting                   | Separate: use Vite+ or Prettier                                                                                 | Built in (`biome format`, `biome check`)                                                                                          | None, by design                                                                                  |
-| Browser support checks       | Not included in this config; available via `stylelint-plugin-use-baseline`                                      | `useBaseline`, in the recommended set                                                                                             | `use-baseline`, in the recommended set                                                           |
-| Migration from Stylelint     | Not applicable                                                                                                  | `biome migrate stylelint`; ports identical rules by default and only inspired rules with `--include-inspired`                     | None                                                                                             |
-| Differences from this config | —                                                                                                               | No rule for class-name patterns, token-only values, or declaration order                                                          | No convention rules, no SCSS                                                                     |
+| Criteria                       | Stylelint with this config                                                                             | Biome                                                                                                                                                 | `@eslint/css`                                                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Versions compared              | [Stylelint 18.2.0](https://stylelint.io/changelog/#1820---2026-12-02)                                  | [2.6.11](https://github.com/biomejs/biome/releases/tag/%40biomejs%2Fbiome%402.6.11)                                                                   | [2.0.1](https://github.com/eslint/css/releases/tag/css-v2.0.1), with ESLint 9.15+ and flat config                                                          |
+| Rule coverage                  | 72 enabled rules across CSS and SCSS, listed under [Rules](#rules)                                     | 53 stylesheet rules, 27 recommended                                                                                                                   | 15 CSS rules, 11 in `css/recommended`                                                                                                                      |
+| Examples of correctness checks | Unknown units, duplicate declarations, invalid selectors                                               | Unknown properties, functions, and units                                                                                                              | Invalid properties and grid areas, duplicate imports, unmatchable selectors                                                                                |
+| Examples of conventions        | BEM naming, logical properties, design token usage, declaration and at-rule ordering                   | Opt-in rules such as `useLogicalProperties` and `noHexColors`                                                                                         | Opt-in rules such as `prefer-logical-properties`, `relative-font-units`, and `use-layers`                                                                  |
+| SCSS linting                   | Included via `postcss-scss` and `stylelint-scss`                                                       | CSS rules also run on SCSS. Some checks have limited coverage for loops and mixins. [SCSS support](https://biomejs.dev/blog/biome-v2-6/#scss-support) | Requires custom syntax such as [SCSSTree](https://github.com/humanwhocodes/scsstree#limitations). Some recommended CSS rules need to be disabled for SCSS. |
+| Formatting                     | Separate formatter such as Vite+ or Prettier                                                           | Built-in CSS and SCSS formatter                                                                                                                       | Separate formatter such as Vite+ or Prettier                                                                                                               |
+| Browser compatibility          | Optional [`stylelint-plugin-use-baseline`](https://github.com/ryo-manba/stylelint-plugin-use-baseline) | Opt-in [`useBaseline`](https://biomejs.dev/linter/rules/use-baseline/css/)                                                                            | `use-baseline` in `css/recommended`                                                                                                                        |
 
-Both alternatives are closer to `stylelint-config-recommended` than to this config: they would catch invalid or deprecated CSS, but not enforce Wagtail’s naming, spacing and token conventions. Note that `biome migrate stylelint` only reads JSON or JavaScript Stylelint configs (not YAML), and that rules it only took inspiration from are skipped unless you opt in, with some rule options unimplemented either way.
+Biome’s `biome migrate stylelint` command reads JSON or JavaScript configs and migrates rules it implements identically by default. Use `--include-inspired` to migrate additional rules and review the result for differences in rule options and behavior. [Migration guide](https://biomejs.dev/installation/migrate-from-other-tools/#migrate-from-stylelint) · [Stylelint rule mappings](https://biomejs.dev/linter/rules/#stylelint)
 
-For the categories no CSS linter covers statically — such as unused CSS, colour contrast and forced-colors rendering — see the [roadmap](./docs/ROADMAP.md).
+Oxlint lints JavaScript and TypeScript. For stylesheets, the Oxc toolchain provides CSS and SCSS formatting through Oxfmt, which Vite+ exposes as `vp fmt`. Projects using Vite+ can pair it with Stylelint for stylesheet linting. [Oxc compatibility matrix](https://oxc.rs/compatibility) · [Oxfmt language support](https://oxc.rs/docs/guide/usage/formatter/language-support)
 
 ## What’s included
 
