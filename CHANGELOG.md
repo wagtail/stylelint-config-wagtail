@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.0](https://github.com/wagtail/stylelint-config-wagtail/releases/tag/v3.0.0) - 2026-12-21
+
 ### Features
 
 - Upgrade to Stylelint 18, `stylelint-config-recommended-scss` 18, `stylelint-declaration-strict-value` 1.13 and `stylelint-order` 8.1.3.
@@ -16,6 +18,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 This config now requires Stylelint 18 and Node.js `^22.22.2 || ^24.15.0 || >=26.0.0`. See the [Stylelint 18 migration guide](https://stylelint.io/migration-guide/to-18/) for CLI changes.
 
 Stylelint removed `declaration-block-single-line-max-declarations`. Use Prettier to put declarations on separate lines. Remove any disable comments for the deleted rule.
+
+Design token checks now cover the `font` shorthand and colours in shorthands such as `background`, `border` and `outline`. Replace flagged literals with design tokens, for example `border: 1px solid var(--color-border)`.
 
 #### New rules configuration
 
