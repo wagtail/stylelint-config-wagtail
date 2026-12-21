@@ -157,7 +157,7 @@ const writeRules = async () => {
       if (isCheck) {
         if (newContent !== content) {
           throw new Error(
-            'Rules have not been written, run `npm run write-rules`',
+            'Rules have not been written, run `pnpm run write-rules`',
           );
         }
         process.exit(0);

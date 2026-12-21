@@ -20,6 +20,7 @@ Comprehensive project and dependencies review to identify needed changes to upgr
 
 - Prefer minimal, reviewable changes. Avoid introducing technical debt.
 - Make dependency updates explicit and reproducible (lockfile updates included).
+- Use the target project’s package manager for dependency changes and scripts. Check `packageManager` in `package.json`, the lockfile (`package-lock.json` for npm or `pnpm-lock.yaml` for pnpm), and the project’s setup instructions.
 - No fixes unrelated to the upgrade, unless required for the QA checks to pass.
 - If a change is ambiguous, choose the option with the least technical debt. Ask for further input if needed.
 - When there are issues that seem like bugs in the dependencies, encourage the user to report back with feedback for maintainers.
@@ -29,10 +30,10 @@ Comprehensive project and dependencies review to identify needed changes to upgr
 To detect from the context or request from the user if unclear:
 
 - Agent mode: whether we want to provide an audit of the needed work for an upgrade, or actually directly do the upgrade. Default: assume "direct update on current code".
-- Current versions of Node, Stylelint. Default: read from project configuration (`node --version`, `npm info . devDependencies`)
-- Current versions of any Stylelint-related packages, like shared configurations. Default: read from project configuration (`npm info . devDependencies`)
+- Current versions of Node, Stylelint. Check `node --version` and the Stylelint declaration in `package.json`.
+- Current versions of any Stylelint-related packages, like shared configurations. Read their declarations in `package.json` and their resolved versions in the lockfile.
 - Target version for Stylelint. Default: assume "latest", fetch the [CHANGELOG](https://raw.githubusercontent.com/stylelint/stylelint/refs/heads/main/CHANGELOG.md) and check which version is latest based on the current date.
-- How to run styles linting. Default: read from project documentation or output of task runner like `npm run`.
+- How to run styles linting. Check the project documentation and the `scripts` in `package.json`.
 - Location of the project’s Stylelint config. Default: look for files containing "stylelint" in root directory.
 
 ### Reference data sources
@@ -117,13 +118,13 @@ At this stage, if there are multiple Stylelint versions on the upgrade path, mak
 
 This may need to be done in a different order depending on whether dependency compatibility issues are reported when upgrading to the new Stylelint version.
 
-- [ ] Use `npm info . devDependencies` to confirm the current versions of all of the project’s dependencies ahead of the upgrades.
+- [ ] Review `devDependencies` in `package.json` and their resolved versions in the lockfile before the upgrade.
 - [ ] From the CHANGELOGs of Stylelint-related dependencies, check which versions of each package is compatible with our target Stylelint version, and any upgrade considerations we need to take into account.
-- [ ] Use `npm install --save-dev stylelint@<version>` to install the target Stylelint version, including any other packages relevant to that project.
+- [ ] Install the target Stylelint version and any other packages relevant to the project with `npm install --save-dev stylelint@<version>` or `pnpm add --save-dev stylelint@<version>`.
 - [ ] Report the needed dependencies upgrades to the user
 - [ ] Use the project’s QA tools / test suite as needed when doing the upgrades, to confirm the results.
 
-Note any warnings or errors from npm or from the project’s QA tools. Those might indicate further actions needed for the upgrades to be successful. Those might require moving on to the subsequent steps to resolve.
+Note any warnings or errors from the package manager or the project’s QA tools. Those might indicate further actions needed for the upgrades to be successful. Those might require moving on to the subsequent steps to resolve.
 
 ### Apply official upgrade guidance
 

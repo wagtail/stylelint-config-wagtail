@@ -162,7 +162,7 @@ For the categories no CSS linter covers statically — such as unused CSS, colou
 
 ## Rules
 
-<!-- AUTO GENERATED - run `npm run write-rules` to update - do not modify manually -->
+<!-- AUTO GENERATED - run `pnpm run write-rules` to update - do not modify manually -->
 <!-- RULES:START -->
 
 | Rule                                                         | Config                                                                      |

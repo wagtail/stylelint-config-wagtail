@@ -25,6 +25,7 @@ Comprehensive project and dependencies review to identify needed changes to upgr
 
 - Prefer minimal, reviewable changes. Avoid introducing technical debt.
 - Make dependency updates explicit and reproducible (lockfile updates included).
+- Use the target project’s package manager for dependency changes and scripts. Check `packageManager` in `package.json`, the lockfile (`package-lock.json` for npm or `pnpm-lock.yaml` for pnpm), and the project’s setup instructions.
 - No fixes unrelated to the upgrade (like linting/formatting), unless required for the QA checks to pass.
 - If a change is ambiguous, choose the option with the least technical debt. Ask for further input if needed.
 - When there are issues that seem like bugs in the dependencies, encourage the user to report back with feedback for maintainers.
@@ -34,7 +35,7 @@ Comprehensive project and dependencies review to identify needed changes to upgr
 To detect from the context or request from the user if unclear:
 
 - Agent mode: whether we want to provide an audit of the needed work for an upgrade, or actually directly do the upgrade. Default: assume "direct update on current code".
-- Current versions of Node, Stylelint. Default: read from project configuration (`node --version`, `npm info . peerDependencies`)
+- Current versions of Node, Stylelint. Check `node --version` and the Stylelint declarations in `package.json`.
 - Target version for Stylelint. Default: assume "latest", fetch the [CHANGELOG](https://raw.githubusercontent.com/stylelint/stylelint/refs/heads/main/CHANGELOG.md) and check which version is latest based on the current date.
 
 ### Reference data sources
@@ -81,17 +82,15 @@ Push if allowed from current permissions or after user confirmation, when:
 
 Options to check that the upgrade works correctly, to use as needed through upgrade steps:
 
-- Linting passes: `npm run lint`
-- Test suite passes: `npm run test`
-- Rules tests passes: `npm run test:rules`
-- Docs updates work: `npm run build:docs`
+- Run the `lint`, `test`, and `test:rules` scripts when available. Use `npm run <script>` or `pnpm run <script>`.
+- Run the project’s documentation update script, such as `write-rules` or `build:docs`.
 - Any other automated or manual checks documented for the project (test plans? upgrade considerations?)
 
 Look for any deprecation warnings coming from Stylelint in particular.
 
 ### Definition of done
 
-- Dependency files + lockfiles updated and consistent (`package.json` and `package-lock.json`)
+- `package.json` and the project’s lockfile are updated and consistent.
 - Test suite / QA tools / CI all passing
 - No new deprecation warnings introduced (or explicitly documented)
 - CHANGELOG updated
@@ -120,10 +119,10 @@ At this stage, if there are multiple Stylelint versions on the upgrade path, mak
 
 This may need to be done in a different order depending on whether dependency compatibility issues are reported when upgrading to the new Stylelint version.
 
-- [ ] Use `npm info . devDependencies`, `npm info . dependencies`, `npm info . peerDependencies` to confirm the current versions of all of the project’s dependencies ahead of the upgrades.
-- [ ] Uninstall all of the project’s `dependencies` with npm (not dev or peer dependencies).
+- [ ] Review `devDependencies`, `dependencies`, and `peerDependencies` in `package.json` and check the resolved versions in the lockfile before the upgrade.
+- [ ] Uninstall the packages listed under `dependencies` with `npm uninstall <packages>` or `pnpm remove <packages>`.
 - [ ] Fetch the [stylelint-find-new-rules CHANGELOG](https://raw.githubusercontent.com/Donov4n/stylelint-find-new-rules/refs/heads/master/CHANGELOG.md) to check which version of this package is compatible with our target Stylelint version.
-- [ ] Use `npm install --save-dev --save-exact stylelint@<version> stylelint-find-new-rules@<version>` to install the target Stylelint and stylelint-find-new-rules versions.
+- [ ] Install exact versions of Stylelint and stylelint-find-new-rules with `npm install --save-dev --save-exact stylelint@<version> stylelint-find-new-rules@<version>` or `pnpm add --save-dev --save-exact stylelint@<version> stylelint-find-new-rules@<version>`.
 - [ ] Fetch the CHANGELOGs of our dependencies, to check which versions of each package is compatible with our target Stylelint version, and any upgrade considerations we need to take into account.
   - [ ] Fetch the [stylelint-config-standard-scss CHANGELOG](https://raw.githubusercontent.com/stylelint-scss/stylelint-config-standard-scss/refs/heads/main/CHANGELOG.md).
   - [ ] Fetch the [stylelint-declaration-strict-value CHANGELOG](https://raw.githubusercontent.com/AndyOGo/stylelint-declaration-strict-value/refs/heads/master/CHANGELOG.md).
@@ -133,7 +132,7 @@ This may need to be done in a different order depending on whether dependency co
 - [ ] Update the project’s documentation about dependencies to reflect any of those changes.
 - [ ] Use the project’s QA tools / test suite as needed when doing the upgrades.
 
-Note any warnings or errors from npm or from the project’s QA tools. Those might indicate further actions needed for the upgrades to be successful. Those might require moving on to the subsequent steps to resolve.
+Note any warnings or errors from the package manager or the project’s QA tools. Those might indicate further actions needed for the upgrades to be successful. Those might require moving on to the subsequent steps to resolve.
 
 ### Apply official upgrade guidance
 
@@ -147,10 +146,10 @@ Note any warnings or errors from npm or from the project’s QA tools. Those mig
 
 This is crucial for the success of the upgrade, and we have bespoke tools to facilitate this.
 
-- [ ] Use `npm run test:rules` to determine which new rules have been introduced.
+- [ ] Run the `test:rules` script to determine which new rules have been introduced.
 - [ ] Update `src/unused.mjs`, making sure to add any new rules in the correct section (look at the guidance inside the file).
 - [ ] If in doubt, move the rules to a new section inside the `toReview` array so this can be further reviewed at a later date.
-- [ ] Use `npm run test -- -u` to update the project’s snapshots. This is crucial to understand which rule changes will affect users of this project.
+- [ ] Update the project’s snapshots with `npm test -- -u` or `pnpm test -u` when the test runner supports `-u`. Review the snapshot changes to understand which rules will affect users.
 
 ### Update the CHANGELOG
 

@@ -32,8 +32,8 @@
     "lint:format": "vp fmt --check",
     "lint:js": "vp lint",
     "lint:readme": "node write-rules.mjs --check",
-    "lint": "npm run lint:format && npm run lint:js && npm run lint:readme",
-    "preflight": "npm run format && npm run lint && npm run test",
+    "lint": "pnpm run lint:format && pnpm run lint:js && pnpm run lint:readme",
+    "preflight": "pnpm run format && pnpm run lint && pnpm test",
     "test": "vp test run",
     "test:rules": "stylelint-find-new-rules src/unused.mjs --unused --deprecated --invalid",
     "test:watch": "vp test watch",
@@ -54,9 +54,5 @@
   "peerDependencies": {
     "stylelint": ">=17.0.0"
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "npm"
-    }
-  }
+  "packageManager": "pnpm@12.30.1"
 }
