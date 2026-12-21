@@ -7,6 +7,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Features
+
+- Upgrade to Stylelint 18, `stylelint-config-recommended-scss` 18, `stylelint-declaration-strict-value` 1.13 and `stylelint-order` 8.1.3.
+
+### BREAKING CHANGES
+
+This config now requires Stylelint 18. Check the [Stylelint 18 migration guide](https://stylelint.io/migration-guide/to-18/) for supported Node.js versions and CLI changes.
+
+Stylelint removed `declaration-block-single-line-max-declarations`. Use Prettier to put declarations on separate lines. Remove any disable comments for the deleted rule.
+
+#### New rules configuration
+
+| Rule                                                                                      | Purpose                                             | Set to                            | Was set to |
+| ----------------------------------------------------------------------------------------- | --------------------------------------------------- | --------------------------------- | ---------- |
+| `declaration-block-single-line-max-declarations`                                          | Limit declarations in a single-line block           | Removed                           | `1`        |
+| [`selector-no-deprecated`](https://stylelint.io/user-guide/rules/selector-no-deprecated/) | Disallow deprecated selectors                       | `true`                            | Unset      |
+| [`value-no-invalid`](https://stylelint.io/user-guide/rules/value-no-invalid/)             | Disallow invalid CSS values such as `calc(1px + 2)` | `true` for CSS, disabled for SCSS | New rule   |
+
+The recommended SCSS config explicitly disables `at-charset-rule-no-invalid`, `selector-no-invalid` and `selector-no-unmatchable`.
+
+#### New unused rules
+
+- [`at-charset-rule-no-invalid`](https://stylelint.io/user-guide/rules/at-charset-rule-no-invalid/)
+- [`declaration-property-custom-property-allowed-list`](https://stylelint.io/user-guide/rules/declaration-property-custom-property-allowed-list/)
+- [`order/custom-properties-alphabetical-order`](https://github.com/hudochenkov/stylelint-order/blob/master/rules/custom-properties-alphabetical-order/README.md)
+- [`value-type-custom-property-required-list`](https://stylelint.io/user-guide/rules/value-type-custom-property-required-list/) (experimental)
+
 ## [2.0.1](https://github.com/wagtail/stylelint-config-wagtail/releases/tag/2.0.1) - 2026-10-05
 
 ### Changed

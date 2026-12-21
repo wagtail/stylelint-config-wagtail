@@ -16,10 +16,12 @@
 
 ## Usage
 
-Install stylelint, and the config:
+This config requires Stylelint 18 and Node.js 22.22.2 or later on the 22.x line, 24.15.0 or later on the 24.x line, or 26 and above.
+
+Install Stylelint and the config:
 
 ```sh
-npm install --save-dev stylelint @wagtail/stylelint-config-wagtail
+npm install --save-dev stylelint@18 @wagtail/stylelint-config-wagtail
 ```
 
 Then [configure stylelint to use this config](https://stylelint.io/user-guide/configuration/#extends). As a `stylelint.config.js` or `stylelint.config.mjs` in the root of your project:
@@ -31,6 +33,8 @@ export default {
   extends: '@wagtail/stylelint-config-wagtail',
 };
 ```
+
+The `value-no-invalid` rule only checks CSS. It can flag valid Sass expressions in `.scss` files, so we disable it for those files.
 
 ### Tips
 
@@ -73,7 +77,7 @@ npx skills add wagtail/stylelint-config-wagtail
 Example prompt:
 
 ```text
-Use the upgrading-stylelint skill to upgrade this project from Stylelint 16 to 17, including updating to the compatible stylelint-config-wagtail version. Update dependencies and config as needed, update as much of the styles as you can if safe.
+Use the upgrading-stylelint skill to upgrade this project from Stylelint 17 to 18, including updating to the compatible stylelint-config-wagtail version. Update dependencies and config as needed, update as much of the styles as you can if safe.
 ```
 
 #### Common CLI flags
@@ -113,13 +117,13 @@ default_language_version:
   node: system
 repos:
   - repo: https://github.com/thibaudcolas/pre-commit-stylelint
-    rev: v17.9.0
+    rev: v18.2.0
     hooks:
       - id: stylelint
         files: \.(css|scss)$
         additional_dependencies:
-          - stylelint@17.9.0
-          - '@wagtail/stylelint-config-wagtail@2.0.0'
+          - stylelint@18.2.0
+          - '@wagtail/stylelint-config-wagtail@3.0.0'
 ```
 
 ## Related tools
@@ -138,9 +142,9 @@ Other tools can check CSS without Stylelint. The two maintained general-purpose 
 | Criteria                     | `@wagtail/stylelint-config-wagtail`                                                                             | Biome                                                                                                                             | `@eslint/css`                                                                                    |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------ |
 | Engine and language          | JavaScript, on Stylelint and PostCSS                                                                            | Rust binary                                                                                                                       | JavaScript, on ESLint (with a fork of [CSSTree](https://github.com/csstree/csstree) for parsing) |
-| Current release              | Stylelint 18 (`>=17` supported); Node 22+, ESM-only                                                             | 2.6.5 (2.6 added SCSS support)                                                                                                    | 2.0.1 (requires ESLint 9.15+ with flat config)                                                   |
+| Current release              | Stylelint 18, ESM-only                                                                                          | 2.6.5 (2.6 added SCSS support)                                                                                                    | 2.0.1 (requires ESLint 9.15+ with flat config)                                                   |
 | CSS rules available to users | ~100 built-in Stylelint rules plus `stylelint-scss`, `stylelint-order` and `stylelint-declaration-strict-value` | 48 CSS rules, 27 recommended by default                                                                                           | 15 rules, 9 recommended by default                                                               |
-| Rules enforced by default    | 71 (listed under [Rules](#rules)), with opinionated values instead of defaults                                  | ~1,000 rules across all languages, ~27 for CSS                                                                                    | ~40 rules across all languages, ~9 for CSS                                                       |
+| Rules enforced by default    | 72 (listed under [Rules](#rules)), with opinionated values instead of defaults                                  | ~1,000 rules across all languages, ~27 for CSS                                                                                    | ~40 rules across all languages, ~9 for CSS                                                       |
 | Scope, by type               | Correctness and conventions: BEM class names, logical properties, token-only values, ordering                   | Mostly correctness: unknown properties, units, functions; includes a few convention rules (`useLogicalProperties`, `noHexColors`) | Correctness only: unknown properties, duplicate imports, unmatchable selectors                   |
 | SCSS support                 | First-class, via `stylelint-scss`                                                                               | Added in v2.6; loops and mixins are not fully covered                                                                             | None; CSS only (custom syntax can be registered)                                                 |
 | Formatting                   | Separate: use Vite+ or Prettier                                                                                 | Built in (`biome format`, `biome check`)                                                                                          | None, by design                                                                                  |
@@ -178,58 +182,58 @@ For the categories no CSS linter covers statically — such as unused CSS, colou
 | [`declaration-block-no-duplicate-properties`][8]             | Enabled                                                                     |
 | [`declaration-block-no-redundant-longhand-properties`][9]    | `{"ignoreShorthands":["/margin/","/padding/"]}`                             |
 | [`declaration-block-no-shorthand-property-overrides`][10]    | Enabled                                                                     |
-| [`declaration-block-single-line-max-declarations`][11]       | `1`                                                                         |
-| [`declaration-no-important`][12]                             | Enabled                                                                     |
-| [`declaration-property-value-allowed-list`][13]              | Enabled - [see Config][config]                                              |
-| [`declaration-property-value-disallowed-list`][14]           | `{"/^border/":["none"],"word-break":["break-word"]}, {"severity":"error"}`  |
-| [`declaration-property-value-keyword-no-deprecated`][15]     | Enabled                                                                     |
-| [`font-family-no-duplicate-names`][16]                       | Enabled                                                                     |
-| [`font-family-no-missing-generic-family-keyword`][17]        | Enabled                                                                     |
-| [`function-calc-no-unspaced-operator`][18]                   | Enabled                                                                     |
-| [`function-linear-gradient-no-nonstandard-direction`][19]    | Enabled                                                                     |
-| [`function-url-quotes`][20]                                  | `"always"`                                                                  |
-| [`keyframe-block-no-duplicate-selectors`][21]                | Enabled                                                                     |
-| [`keyframe-declaration-no-important`][22]                    | Enabled                                                                     |
-| [`length-zero-no-unit`][23]                                  | Enabled                                                                     |
-| [`max-nesting-depth`][24]                                    | `3`                                                                         |
-| [`media-feature-name-no-unknown`][25]                        | Enabled                                                                     |
-| [`media-type-no-deprecated`][26]                             | Enabled                                                                     |
-| [`named-grid-areas-no-invalid`][27]                          | Enabled                                                                     |
-| [`nesting-selector-no-missing-scoping-root`][28]             | `{"ignoreAtRules":["mixin"]}`                                               |
-| [`no-duplicate-at-import-rules`][29]                         | Enabled                                                                     |
-| [`no-empty-source`][30]                                      | Enabled                                                                     |
-| [`no-invalid-double-slash-comments`][31]                     | Enabled                                                                     |
-| [`no-invalid-position-at-import-rule`][32]                   | `{"ignoreAtRules":["use","forward"]}`                                       |
-| [`no-invalid-position-declaration`][33]                      | `{"ignoreAtRules":["mixin"]}`                                               |
-| [`no-irregular-whitespace`][34]                              | Enabled                                                                     |
-| [`order/order`][35]                                          | Enabled - [see Config][config]                                              |
-| [`property-disallowed-list`][36]                             | `["/forced-color-adjust/","/left/","/right/","text-transform","word-wrap"]` |
-| [`property-no-deprecated`][37]                               | Enabled                                                                     |
-| [`property-no-unknown`][38]                                  | Enabled                                                                     |
-| [`property-no-vendor-prefix`][39]                            | Enabled                                                                     |
-| [`rule-empty-line-before`][40]                               | `"always", {"except":["after-single-line-comment","first-nested"]}`         |
-| [`scale-unlimited/declaration-strict-value`][41]             | Enabled - [see Config][config]                                              |
-| [`scss/at-extend-no-missing-placeholder`][42]                | Enabled                                                                     |
-| [`scss/at-if-no-null`][43]                                   | Enabled                                                                     |
-| [`scss/at-rule-no-unknown`][44]                              | Enabled - [see Config][config]                                              |
-| [`scss/comment-no-empty`][45]                                | Enabled                                                                     |
-| [`scss/declaration-nested-properties-no-divided-groups`][46] | Enabled                                                                     |
-| [`scss/dollar-variable-no-missing-interpolation`][47]        | Enabled                                                                     |
-| [`scss/function-quote-no-quoted-strings-inside`][48]         | Enabled                                                                     |
-| [`scss/function-unquote-no-unquoted-strings-inside`][49]     | Enabled                                                                     |
-| [`scss/load-no-partial-leading-underscore`][50]              | Enabled                                                                     |
-| [`scss/load-partial-extension`][51]                          | `"never"`                                                                   |
-| [`scss/media-feature-value-dollar-variable`][52]             | `"always", {"ignore":["keywords"]}`                                         |
-| [`scss/no-duplicate-mixins`][53]                             | Enabled                                                                     |
-| [`scss/no-global-function-names`][54]                        | Enabled                                                                     |
-| [`scss/selector-class-pattern`][55]                          | `{}, {"resolveNestedSelectors":true}`                                       |
-| [`scss/selector-no-redundant-nesting-selector`][56]          | Enabled                                                                     |
-| [`scss/selector-no-union-class-name`][57]                    | Enabled                                                                     |
-| [`selector-anb-no-unmatchable`][58]                          | Enabled                                                                     |
-| [`selector-disallowed-list`][59]                             | `["/\\[\\s*data-[^=\\]]*\\]/"]`                                             |
-| [`selector-max-combinators`][60]                             | `3`                                                                         |
-| [`selector-max-id`][61]                                      | `0`                                                                         |
-| [`selector-max-specificity`][62]                             | `"0,3,3"`                                                                   |
+| [`declaration-no-important`][11]                             | Enabled                                                                     |
+| [`declaration-property-value-allowed-list`][12]              | Enabled - [see Config][config]                                              |
+| [`declaration-property-value-disallowed-list`][13]           | `{"/^border/":["none"],"word-break":["break-word"]}, {"severity":"error"}`  |
+| [`declaration-property-value-keyword-no-deprecated`][14]     | Enabled                                                                     |
+| [`font-family-no-duplicate-names`][15]                       | Enabled                                                                     |
+| [`font-family-no-missing-generic-family-keyword`][16]        | Enabled                                                                     |
+| [`function-calc-no-unspaced-operator`][17]                   | Enabled                                                                     |
+| [`function-linear-gradient-no-nonstandard-direction`][18]    | Enabled                                                                     |
+| [`function-url-quotes`][19]                                  | `"always"`                                                                  |
+| [`keyframe-block-no-duplicate-selectors`][20]                | Enabled                                                                     |
+| [`keyframe-declaration-no-important`][21]                    | Enabled                                                                     |
+| [`length-zero-no-unit`][22]                                  | Enabled                                                                     |
+| [`max-nesting-depth`][23]                                    | `3`                                                                         |
+| [`media-feature-name-no-unknown`][24]                        | Enabled                                                                     |
+| [`media-type-no-deprecated`][25]                             | Enabled                                                                     |
+| [`named-grid-areas-no-invalid`][26]                          | Enabled                                                                     |
+| [`nesting-selector-no-missing-scoping-root`][27]             | `{"ignoreAtRules":["mixin"]}`                                               |
+| [`no-duplicate-at-import-rules`][28]                         | Enabled                                                                     |
+| [`no-empty-source`][29]                                      | Enabled                                                                     |
+| [`no-invalid-double-slash-comments`][30]                     | Enabled                                                                     |
+| [`no-invalid-position-at-import-rule`][31]                   | `{"ignoreAtRules":["use","forward"]}`                                       |
+| [`no-invalid-position-declaration`][32]                      | `{"ignoreAtRules":["mixin"]}`                                               |
+| [`no-irregular-whitespace`][33]                              | Enabled                                                                     |
+| [`order/order`][34]                                          | Enabled - [see Config][config]                                              |
+| [`property-disallowed-list`][35]                             | `["/forced-color-adjust/","/left/","/right/","text-transform","word-wrap"]` |
+| [`property-no-deprecated`][36]                               | Enabled                                                                     |
+| [`property-no-unknown`][37]                                  | Enabled                                                                     |
+| [`property-no-vendor-prefix`][38]                            | Enabled                                                                     |
+| [`rule-empty-line-before`][39]                               | `"always", {"except":["after-single-line-comment","first-nested"]}`         |
+| [`scale-unlimited/declaration-strict-value`][40]             | Enabled - [see Config][config]                                              |
+| [`scss/at-extend-no-missing-placeholder`][41]                | Enabled                                                                     |
+| [`scss/at-if-no-null`][42]                                   | Enabled                                                                     |
+| [`scss/at-rule-no-unknown`][43]                              | Enabled - [see Config][config]                                              |
+| [`scss/comment-no-empty`][44]                                | Enabled                                                                     |
+| [`scss/declaration-nested-properties-no-divided-groups`][45] | Enabled                                                                     |
+| [`scss/dollar-variable-no-missing-interpolation`][46]        | Enabled                                                                     |
+| [`scss/function-quote-no-quoted-strings-inside`][47]         | Enabled                                                                     |
+| [`scss/function-unquote-no-unquoted-strings-inside`][48]     | Enabled                                                                     |
+| [`scss/load-no-partial-leading-underscore`][49]              | Enabled                                                                     |
+| [`scss/load-partial-extension`][50]                          | `"never"`                                                                   |
+| [`scss/media-feature-value-dollar-variable`][51]             | `"always", {"ignore":["keywords"]}`                                         |
+| [`scss/no-duplicate-mixins`][52]                             | Enabled                                                                     |
+| [`scss/no-global-function-names`][53]                        | Enabled                                                                     |
+| [`scss/selector-class-pattern`][54]                          | `{}, {"resolveNestedSelectors":true}`                                       |
+| [`scss/selector-no-redundant-nesting-selector`][55]          | Enabled                                                                     |
+| [`scss/selector-no-union-class-name`][56]                    | Enabled                                                                     |
+| [`selector-anb-no-unmatchable`][57]                          | Enabled                                                                     |
+| [`selector-disallowed-list`][58]                             | `["/\\[\\s*data-[^=\\]]*\\]/"]`                                             |
+| [`selector-max-combinators`][59]                             | `3`                                                                         |
+| [`selector-max-id`][60]                                      | `0`                                                                         |
+| [`selector-max-specificity`][61]                             | `"0,3,3"`                                                                   |
+| [`selector-no-deprecated`][62]                               | Enabled                                                                     |
 | [`selector-no-qualifying-type`][63]                          | `{"ignore":["attribute","class"]}`                                          |
 | [`selector-pseudo-class-no-unknown`][64]                     | Enabled                                                                     |
 | [`selector-pseudo-element-no-unknown`][65]                   | Enabled                                                                     |
@@ -237,7 +241,8 @@ For the categories no CSS linter covers statically — such as unused CSS, colou
 | [`string-no-newline`][67]                                    | Enabled                                                                     |
 | [`syntax-string-no-invalid`][68]                             | Enabled                                                                     |
 | [`unit-no-unknown`][69]                                      | Enabled                                                                     |
-| [`value-no-vendor-prefix`][70]                               | Enabled                                                                     |
+| [`value-no-invalid`][70]                                     | Enabled                                                                     |
+| [`value-no-vendor-prefix`][71]                               | Enabled                                                                     |
 
 [config]: https://github.com/wagtail/stylelint-config-wagtail/blob/main/index.js
 [0]: https://stylelint.io/user-guide/rules/list/at-rule-no-deprecated/
@@ -251,58 +256,58 @@ For the categories no CSS linter covers statically — such as unused CSS, colou
 [8]: https://stylelint.io/user-guide/rules/list/declaration-block-no-duplicate-properties/
 [9]: https://stylelint.io/user-guide/rules/list/declaration-block-no-redundant-longhand-properties/
 [10]: https://stylelint.io/user-guide/rules/list/declaration-block-no-shorthand-property-overrides/
-[11]: https://stylelint.io/user-guide/rules/list/declaration-block-single-line-max-declarations/
-[12]: https://stylelint.io/user-guide/rules/list/declaration-no-important/
-[13]: https://stylelint.io/user-guide/rules/list/declaration-property-value-allowed-list/
-[14]: https://stylelint.io/user-guide/rules/list/declaration-property-value-disallowed-list/
-[15]: https://stylelint.io/user-guide/rules/list/declaration-property-value-keyword-no-deprecated/
-[16]: https://stylelint.io/user-guide/rules/list/font-family-no-duplicate-names/
-[17]: https://stylelint.io/user-guide/rules/list/font-family-no-missing-generic-family-keyword/
-[18]: https://stylelint.io/user-guide/rules/list/function-calc-no-unspaced-operator/
-[19]: https://stylelint.io/user-guide/rules/list/function-linear-gradient-no-nonstandard-direction/
-[20]: https://stylelint.io/user-guide/rules/list/function-url-quotes/
-[21]: https://stylelint.io/user-guide/rules/list/keyframe-block-no-duplicate-selectors/
-[22]: https://stylelint.io/user-guide/rules/list/keyframe-declaration-no-important/
-[23]: https://stylelint.io/user-guide/rules/list/length-zero-no-unit/
-[24]: https://stylelint.io/user-guide/rules/list/max-nesting-depth/
-[25]: https://stylelint.io/user-guide/rules/list/media-feature-name-no-unknown/
-[26]: https://stylelint.io/user-guide/rules/list/media-type-no-deprecated/
-[27]: https://stylelint.io/user-guide/rules/list/named-grid-areas-no-invalid/
-[28]: https://stylelint.io/user-guide/rules/list/nesting-selector-no-missing-scoping-root/
-[29]: https://stylelint.io/user-guide/rules/list/no-duplicate-at-import-rules/
-[30]: https://stylelint.io/user-guide/rules/list/no-empty-source/
-[31]: https://stylelint.io/user-guide/rules/list/no-invalid-double-slash-comments/
-[32]: https://stylelint.io/user-guide/rules/list/no-invalid-position-at-import-rule/
-[33]: https://stylelint.io/user-guide/rules/list/no-invalid-position-declaration/
-[34]: https://stylelint.io/user-guide/rules/list/no-irregular-whitespace/
-[35]: https://github.com/hudochenkov/stylelint-order/blob/master/rules/order/README.md
-[36]: https://stylelint.io/user-guide/rules/list/property-disallowed-list/
-[37]: https://stylelint.io/user-guide/rules/list/property-no-deprecated/
-[38]: https://stylelint.io/user-guide/rules/list/property-no-unknown/
-[39]: https://stylelint.io/user-guide/rules/list/property-no-vendor-prefix/
-[40]: https://stylelint.io/user-guide/rules/list/rule-empty-line-before/
-[41]: https://github.com/AndyOGo/stylelint-declaration-strict-value
-[42]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-extend-no-missing-placeholder/README.md
-[43]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-if-no-null/README.md
-[44]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-rule-no-unknown/README.md
-[45]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/comment-no-empty/README.md
-[46]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/declaration-nested-properties-no-divided-groups/README.md
-[47]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/dollar-variable-no-missing-interpolation/README.md
-[48]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/function-quote-no-quoted-strings-inside/README.md
-[49]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/function-unquote-no-unquoted-strings-inside/README.md
-[50]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/load-no-partial-leading-underscore/README.md
-[51]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/load-partial-extension/README.md
-[52]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/media-feature-value-dollar-variable/README.md
-[53]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/no-duplicate-mixins/README.md
-[54]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/no-global-function-names/README.md
-[55]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/selector-class-pattern/README.md
-[56]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/selector-no-redundant-nesting-selector/README.md
-[57]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/selector-no-union-class-name/README.md
-[58]: https://stylelint.io/user-guide/rules/list/selector-anb-no-unmatchable/
-[59]: https://stylelint.io/user-guide/rules/list/selector-disallowed-list/
-[60]: https://stylelint.io/user-guide/rules/list/selector-max-combinators/
-[61]: https://stylelint.io/user-guide/rules/list/selector-max-id/
-[62]: https://stylelint.io/user-guide/rules/list/selector-max-specificity/
+[11]: https://stylelint.io/user-guide/rules/list/declaration-no-important/
+[12]: https://stylelint.io/user-guide/rules/list/declaration-property-value-allowed-list/
+[13]: https://stylelint.io/user-guide/rules/list/declaration-property-value-disallowed-list/
+[14]: https://stylelint.io/user-guide/rules/list/declaration-property-value-keyword-no-deprecated/
+[15]: https://stylelint.io/user-guide/rules/list/font-family-no-duplicate-names/
+[16]: https://stylelint.io/user-guide/rules/list/font-family-no-missing-generic-family-keyword/
+[17]: https://stylelint.io/user-guide/rules/list/function-calc-no-unspaced-operator/
+[18]: https://stylelint.io/user-guide/rules/list/function-linear-gradient-no-nonstandard-direction/
+[19]: https://stylelint.io/user-guide/rules/list/function-url-quotes/
+[20]: https://stylelint.io/user-guide/rules/list/keyframe-block-no-duplicate-selectors/
+[21]: https://stylelint.io/user-guide/rules/list/keyframe-declaration-no-important/
+[22]: https://stylelint.io/user-guide/rules/list/length-zero-no-unit/
+[23]: https://stylelint.io/user-guide/rules/list/max-nesting-depth/
+[24]: https://stylelint.io/user-guide/rules/list/media-feature-name-no-unknown/
+[25]: https://stylelint.io/user-guide/rules/list/media-type-no-deprecated/
+[26]: https://stylelint.io/user-guide/rules/list/named-grid-areas-no-invalid/
+[27]: https://stylelint.io/user-guide/rules/list/nesting-selector-no-missing-scoping-root/
+[28]: https://stylelint.io/user-guide/rules/list/no-duplicate-at-import-rules/
+[29]: https://stylelint.io/user-guide/rules/list/no-empty-source/
+[30]: https://stylelint.io/user-guide/rules/list/no-invalid-double-slash-comments/
+[31]: https://stylelint.io/user-guide/rules/list/no-invalid-position-at-import-rule/
+[32]: https://stylelint.io/user-guide/rules/list/no-invalid-position-declaration/
+[33]: https://stylelint.io/user-guide/rules/list/no-irregular-whitespace/
+[34]: https://github.com/hudochenkov/stylelint-order/blob/master/rules/order/README.md
+[35]: https://stylelint.io/user-guide/rules/list/property-disallowed-list/
+[36]: https://stylelint.io/user-guide/rules/list/property-no-deprecated/
+[37]: https://stylelint.io/user-guide/rules/list/property-no-unknown/
+[38]: https://stylelint.io/user-guide/rules/list/property-no-vendor-prefix/
+[39]: https://stylelint.io/user-guide/rules/list/rule-empty-line-before/
+[40]: https://github.com/AndyOGo/stylelint-declaration-strict-value
+[41]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-extend-no-missing-placeholder/README.md
+[42]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-if-no-null/README.md
+[43]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-rule-no-unknown/README.md
+[44]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/comment-no-empty/README.md
+[45]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/declaration-nested-properties-no-divided-groups/README.md
+[46]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/dollar-variable-no-missing-interpolation/README.md
+[47]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/function-quote-no-quoted-strings-inside/README.md
+[48]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/function-unquote-no-unquoted-strings-inside/README.md
+[49]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/load-no-partial-leading-underscore/README.md
+[50]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/load-partial-extension/README.md
+[51]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/media-feature-value-dollar-variable/README.md
+[52]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/no-duplicate-mixins/README.md
+[53]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/no-global-function-names/README.md
+[54]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/selector-class-pattern/README.md
+[55]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/selector-no-redundant-nesting-selector/README.md
+[56]: https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/selector-no-union-class-name/README.md
+[57]: https://stylelint.io/user-guide/rules/list/selector-anb-no-unmatchable/
+[58]: https://stylelint.io/user-guide/rules/list/selector-disallowed-list/
+[59]: https://stylelint.io/user-guide/rules/list/selector-max-combinators/
+[60]: https://stylelint.io/user-guide/rules/list/selector-max-id/
+[61]: https://stylelint.io/user-guide/rules/list/selector-max-specificity/
+[62]: https://stylelint.io/user-guide/rules/list/selector-no-deprecated/
 [63]: https://stylelint.io/user-guide/rules/list/selector-no-qualifying-type/
 [64]: https://stylelint.io/user-guide/rules/list/selector-pseudo-class-no-unknown/
 [65]: https://stylelint.io/user-guide/rules/list/selector-pseudo-element-no-unknown/
@@ -310,4 +315,5 @@ For the categories no CSS linter covers statically — such as unused CSS, colou
 [67]: https://stylelint.io/user-guide/rules/list/string-no-newline/
 [68]: https://stylelint.io/user-guide/rules/list/syntax-string-no-invalid/
 [69]: https://stylelint.io/user-guide/rules/list/unit-no-unknown/
-[70]: https://stylelint.io/user-guide/rules/list/value-no-vendor-prefix/
+[70]: https://stylelint.io/user-guide/rules/list/value-no-invalid/
+[71]: https://stylelint.io/user-guide/rules/list/value-no-vendor-prefix/
