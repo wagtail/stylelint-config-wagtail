@@ -42,16 +42,16 @@
   },
   "dependencies": {
     "stylelint-config-prettier-scss": "^1.0.0",
-    "stylelint-config-recommended-scss": "^17.0.0",
-    "stylelint-declaration-strict-value": "^1.11.0",
-    "stylelint-order": "^7.0.1"
+    "stylelint-config-recommended-scss": "^18.0.0",
+    "stylelint-declaration-strict-value": "^1.13.0",
+    "stylelint-order": "^8.1.3"
   },
   "devDependencies": {
-    "stylelint": "^17.9.0",
+    "stylelint": "^18.0.0",
     "vite-plus": "1.8.0"
   },
   "peerDependencies": {
-    "stylelint": ">=17.0.0"
+    "stylelint": "^18.0.0"
   },
   "packageManager": "pnpm@12.30.1"
 }

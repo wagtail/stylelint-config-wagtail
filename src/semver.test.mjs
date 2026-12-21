@@ -11,9 +11,9 @@ describe('semver - should those tests break, consider releasing a new major vers
     expect(pkg.dependencies).toMatchInlineSnapshot(`
           {
             "stylelint-config-prettier-scss": "^1.0.0",
-            "stylelint-config-recommended-scss": "^17.0.0",
-            "stylelint-declaration-strict-value": "^1.11.0",
-            "stylelint-order": "^7.0.1",
+            "stylelint-config-recommended-scss": "^18.0.0",
+            "stylelint-declaration-strict-value": "^1.13.0",
+            "stylelint-order": "^8.1.3",
           }
         `);
   });
@@ -21,7 +21,7 @@ describe('semver - should those tests break, consider releasing a new major vers
   it('peerDependencies', () => {
     expect(pkg.peerDependencies).toMatchInlineSnapshot(`
           {
-            "stylelint": ">=17.0.0",
+            "stylelint": "^18.0.0",
           }
         `);
   });
