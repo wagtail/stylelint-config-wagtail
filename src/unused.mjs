@@ -1,33 +1,107 @@
+// Inventory of rules omitted from the published config. The rule coverage check
+// (`pnpm run test:rules`) reads this file alongside the rules from index.js and
+// its dependencies to find unclassified, deprecated, or removed rules.
 import { createRequire } from 'module';
 
 const require = createRequire(import.meta.url);
 const config = require('../index.js');
 
+// Checks that would advance the README's quality standards. Each is a candidate
+// for a change to index.js once its scope and impact have been tested.
+const considerEnabling = [
+  // Catch CSS that browsers ignore. Use a CSS-only override because the
+  // recommended SCSS config disables these checks to allow Sass syntax.
+  'at-charset-rule-no-invalid',
+  'declaration-property-value-no-unknown',
+  'media-feature-name-value-no-unknown',
+  'media-query-no-invalid',
+  'selector-no-invalid',
+  'selector-no-unmatchable',
+
+  // Catch Sass mistakes and redundant code. Check modern Sass projects for
+  // false positives such as deliberate aliases for the same module.
+  'scss/at-mixin-no-risky-nesting-selector',
+  'scss/at-root-no-redundant',
+  'scss/dimension-no-non-numeric-values',
+  'scss/function-calculation-no-interpolation',
+  'scss/function-color-channel',
+  'scss/no-duplicate-load-rules',
+  'scss/no-unused-private-members',
+
+  // Trial value validation with Sass variables and functions. Use the SCSS
+  // property-name rule as a replacement for the core rule in SCSS, so it can
+  // check nested property groups such as font: { size: ... }.
+  'scss/declaration-property-value-no-unknown',
+  'scss/property-no-unknown',
+
+  // Prefer flow-relative layout. Check exceptions and overlap with the existing
+  // property and value lists, including their restrictions for clear and float.
+  'property-layout-mappings',
+  'value-keyword-layout-mappings',
+
+  // Complement the existing property and value checks in projects that use
+  // Autoprefixer to generate these prefixes.
+  'at-rule-no-vendor-prefix',
+  'media-feature-name-no-vendor-prefix',
+  'selector-no-vendor-prefix',
+];
+
+// Checks that need project context to distinguish typos from valid references.
+// Keyframes, custom media, and tokens can live in other files or packages.
+// Sass can also provide unqualified functions through imports or @use ... as *.
+const requiresProjectContext = [
+  'no-unknown-animations',
+  'no-unknown-custom-media',
+  'no-unknown-custom-properties',
+  'scss/function-no-unknown',
+];
+
+// Policies that depend on a project's permitted syntax, naming, or design
+// choices. The shared config sets its own limits where they serve the README's
+// standards, such as selector specificity and which properties use tokens.
 const tooOpinionated = [
+  // Project vocabularies, design systems, and asset URL policies.
+  'at-rule-allowed-list',
+  'at-rule-disallowed-list',
+  'at-rule-property-required-list',
+  'comment-pattern',
   'comment-word-disallowed-list',
+  'container-name-pattern',
+  'custom-media-pattern',
+  'custom-property-pattern',
+  'declaration-property-custom-property-allowed-list',
+  'declaration-property-max-values',
   'declaration-property-unit-allowed-list',
   'declaration-property-unit-disallowed-list',
-  'font-weight-notation',
   'function-allowed-list',
   'function-disallowed-list',
   'function-url-no-scheme-relative',
   'function-url-scheme-allowed-list',
   'function-url-scheme-disallowed-list',
+  'keyframes-name-pattern',
+  'layer-name-pattern',
   'media-feature-name-allowed-list',
   'media-feature-name-disallowed-list',
+  'media-feature-name-unit-allowed-list',
   'media-feature-name-value-allowed-list',
-  'no-unknown-animations',
-  'no-unknown-custom-media',
-  'order/properties-alphabetical-order',
+  'number-max-precision',
   'property-allowed-list',
+  'rule-selector-property-disallowed-list',
+  'time-min-milliseconds',
+  'unit-allowed-list',
+  'unit-disallowed-list',
+  // Logical viewport units also change the axis in vertical writing modes.
+  'unit-layout-mappings',
+
+  // Extra declaration ordering can affect the cascade and how authors group
+  // related properties. order/order already sets the order of node types.
+  'order/custom-properties-alphabetical-order',
+  'order/properties-alphabetical-order',
+  'order/properties-order',
+
+  // Extra selector limits and nesting conventions beyond the existing BEM,
+  // specificity, combinator, and nesting-depth checks.
   'rule-nesting-at-rule-required-list',
-  'scss/at-import-partial-extension-disallowed-list',
-  'scss/at-import-partial-extension-allowed-list',
-  'scss/dollar-variable-default',
-  'scss/no-dollar-variables',
-  'scss/partial-no-import',
-  'scss/selector-nest-combinators',
-  'selector-attribute-name-disallowed-list',
   'selector-attribute-operator-allowed-list',
   'selector-attribute-operator-disallowed-list',
   'selector-combinator-allowed-list',
@@ -36,236 +110,124 @@ const tooOpinionated = [
   'selector-max-class',
   'selector-max-compound-selectors',
   'selector-max-pseudo-class',
+  'selector-max-type',
   'selector-max-universal',
   'selector-nested-pattern',
+  // Rewriting :not() can change specificity and browser support.
+  'selector-not-notation',
   'selector-pseudo-class-allowed-list',
   'selector-pseudo-class-disallowed-list',
   'selector-pseudo-element-allowed-list',
   'selector-pseudo-element-disallowed-list',
-  'time-min-milliseconds',
-  'unit-allowed-list',
-  'unit-disallowed-list',
+  // A bare & block in native nesting can affect specificity for selector lists.
+  'block-no-redundant-nested-style-rules',
+
+  // Sass conventions that depend on a project's module, variable, and naming
+  // practices. Quoting map keys can change their types, and rewriting import
+  // notation can change whether Sass or the browser loads the stylesheet.
+  'import-notation',
+  'scss/at-each-key-value-single-line',
+  'scss/at-function-named-arguments',
+  'scss/at-function-pattern',
+  'scss/at-mixin-named-arguments',
+  'scss/at-mixin-pattern',
+  'scss/at-use-no-redundant-alias',
+  'scss/at-use-no-unnamespaced',
+  'scss/block-no-redundant-nesting',
+  'scss/comment-no-loud',
+  'scss/declaration-nested-properties',
+  'scss/dollar-variable-default',
+  'scss/dollar-variable-no-namespaced-assignment',
+  'scss/dollar-variable-pattern',
+  'scss/function-disallowed-list',
+  'scss/map-keys-quotes',
+  'scss/no-dollar-variables',
+  'scss/no-duplicate-dollar-variables',
+  'scss/partial-no-import',
+  'scss/percent-placeholder-pattern',
+  'scss/selector-nest-combinators',
 ];
 
+// The shared config already has a rule for the intended policy. The options and
+// coverage can differ, so each entry names the rule that takes precedence.
 const overridenByOtherRule = [
-  'at-rule-disallowed-list',
-  'at-rule-property-required-list',
-  'at-rule-allowed-list',
+  // declaration-strict-value enforces tokens where needed and allows hex in
+  // places such as token definitions. It also supports Sass variables.
   'color-no-hex',
+  'value-type-custom-property-required-list',
+  // scss/load-partial-extension already checks for explicit .scss extensions.
+  // The older lists would add a policy for other extensions such as .sass.
+  'scss/at-import-partial-extension-allowed-list',
+  'scss/at-import-partial-extension-disallowed-list',
+  // order/order places variables before block-less at-rules and declarations.
+  'scss/dollar-variable-first-in-block',
+  // scss/no-global-function-names handles legacy global Sass color functions.
+  'scss/function-color-relative',
+  // selector-disallowed-list permits data attributes with values. The older
+  // attribute-name rule matched only the name.
+  'selector-attribute-name-disallowed-list',
+  // scss/selector-no-redundant-nesting-selector checks unnecessary ampersands.
+  'relative-selector-nesting-notation',
+  // scss/selector-class-pattern also handles SCSS names built with nesting.
+  'selector-class-pattern',
+  // selector-max-id disallows ID selectors entirely.
+  'selector-id-pattern',
 ];
 
+// Whitespace, quoting, casing, and equivalent source notation. Leave these
+// choices to the formatter or the project where the formatter leaves them open.
 const formatting = [
+  'alpha-value-notation',
+  'color-function-alias-notation',
+  'color-function-notation',
+  'color-hex-alpha',
+  'comment-empty-line-before',
+  'comment-whitespace-inside',
+  'custom-property-empty-line-before',
+  'declaration-empty-line-before',
+  'display-notation',
+  'font-family-name-quotes',
+  'font-weight-notation',
+  'function-name-case',
+  'hue-degree-notation',
+  'keyframe-selector-notation',
+  'lightness-notation',
+  'media-feature-range-notation',
+  'scss/at-mixin-argumentless-call-parentheses',
+  'scss/at-rule-conditional-no-parentheses',
   'scss/dollar-variable-colon-newline-after',
+  'scss/dollar-variable-empty-line-after',
+  'scss/dollar-variable-empty-line-before',
+  'scss/double-slash-comment-empty-line-before',
   'scss/double-slash-comment-inline',
+  'scss/double-slash-comment-whitespace-inside',
+  'selector-attribute-quotes',
+  'selector-pseudo-element-colon-notation',
+  'selector-type-case',
+  'shorthand-property-no-redundant-values',
+  'value-keyword-case',
 ];
 
-const toReviewUpgrades = {
-  upgrade18: {
-    'at-charset-rule-no-invalid':
-      'https://stylelint.io/user-guide/rules/at-charset-rule-no-invalid',
-    'declaration-property-custom-property-allowed-list':
-      'https://stylelint.io/user-guide/rules/declaration-property-custom-property-allowed-list',
-    'value-type-custom-property-required-list':
-      'https://stylelint.io/user-guide/rules/value-type-custom-property-required-list',
-    'order/custom-properties-alphabetical-order':
-      'https://github.com/hudochenkov/stylelint-order/blob/master/rules/custom-properties-alphabetical-order/README.md',
-  },
-  upgrade17: {
-    'display-notation':
-      'https://stylelint.io/user-guide/rules/display-notation',
-    'alpha-value-notation':
-      'https://stylelint.io/user-guide/rules/alpha-value-notation',
-    'at-rule-no-vendor-prefix':
-      'https://stylelint.io/user-guide/rules/at-rule-no-vendor-prefix',
-    'block-no-redundant-nested-style-rules':
-      'https://stylelint.io/user-guide/rules/block-no-redundant-nested-style-rules',
-    'color-function-alias-notation':
-      'https://stylelint.io/user-guide/rules/color-function-alias-notation',
-    'color-function-notation':
-      'https://stylelint.io/user-guide/rules/color-function-notation',
-    'comment-empty-line-before':
-      'https://stylelint.io/user-guide/rules/comment-empty-line-before',
-    'comment-whitespace-inside':
-      'https://stylelint.io/user-guide/rules/comment-whitespace-inside',
-    'container-name-pattern':
-      'https://stylelint.io/user-guide/rules/container-name-pattern',
-    'custom-media-pattern':
-      'https://stylelint.io/user-guide/rules/custom-media-pattern',
-    'custom-property-empty-line-before':
-      'https://stylelint.io/user-guide/rules/custom-property-empty-line-before',
-    'custom-property-pattern':
-      'https://stylelint.io/user-guide/rules/custom-property-pattern',
-    'declaration-empty-line-before':
-      'https://stylelint.io/user-guide/rules/declaration-empty-line-before',
-    'font-family-name-quotes':
-      'https://stylelint.io/user-guide/rules/font-family-name-quotes',
-    'function-name-case':
-      'https://stylelint.io/user-guide/rules/function-name-case',
-    'hue-degree-notation':
-      'https://stylelint.io/user-guide/rules/hue-degree-notation',
-    'import-notation': 'https://stylelint.io/user-guide/rules/import-notation',
-    'keyframe-selector-notation':
-      'https://stylelint.io/user-guide/rules/keyframe-selector-notation',
-    'keyframes-name-pattern':
-      'https://stylelint.io/user-guide/rules/keyframes-name-pattern',
-    'layer-name-pattern':
-      'https://stylelint.io/user-guide/rules/layer-name-pattern',
-    'lightness-notation':
-      'https://stylelint.io/user-guide/rules/lightness-notation',
-    'media-feature-name-no-vendor-prefix':
-      'https://stylelint.io/user-guide/rules/media-feature-name-no-vendor-prefix',
-    'media-feature-range-notation':
-      'https://stylelint.io/user-guide/rules/media-feature-range-notation',
-    'number-max-precision':
-      'https://stylelint.io/user-guide/rules/number-max-precision',
-    'property-layout-mappings':
-      'https://stylelint.io/user-guide/rules/property-layout-mappings',
-    'relative-selector-nesting-notation':
-      'https://stylelint.io/user-guide/rules/relative-selector-nesting-notation',
-    'selector-attribute-quotes':
-      'https://stylelint.io/user-guide/rules/selector-attribute-quotes',
-    'selector-class-pattern':
-      'https://stylelint.io/user-guide/rules/selector-class-pattern',
-    'selector-id-pattern':
-      'https://stylelint.io/user-guide/rules/selector-id-pattern',
-    'selector-max-type':
-      'https://stylelint.io/user-guide/rules/selector-max-type',
-    'selector-no-invalid':
-      'https://stylelint.io/user-guide/rules/selector-no-invalid',
-    'selector-no-unmatchable':
-      'https://stylelint.io/user-guide/rules/selector-no-unmatchable',
-    'selector-no-vendor-prefix':
-      'https://stylelint.io/user-guide/rules/selector-no-vendor-prefix',
-    'selector-not-notation':
-      'https://stylelint.io/user-guide/rules/selector-not-notation',
-    'selector-pseudo-element-colon-notation':
-      'https://stylelint.io/user-guide/rules/selector-pseudo-element-colon-notation',
-    'selector-type-case':
-      'https://stylelint.io/user-guide/rules/selector-type-case',
-    'shorthand-property-no-redundant-values':
-      'https://stylelint.io/user-guide/rules/shorthand-property-no-redundant-values',
-    'unit-layout-mappings':
-      'https://stylelint.io/user-guide/rules/unit-layout-mappings',
-    'value-keyword-case':
-      'https://stylelint.io/user-guide/rules/value-keyword-case',
-    'value-keyword-layout-mappings':
-      'https://stylelint.io/user-guide/rules/value-keyword-layout-mappings',
-    'scss/at-function-pattern':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-function-pattern',
-    'scss/at-mixin-argumentless-call-parentheses':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-mixin-argumentless-call-parentheses',
-    'scss/at-mixin-pattern':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-mixin-pattern',
-    'scss/at-rule-conditional-no-parentheses':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-rule-conditional-no-parentheses',
-    'scss/declaration-nested-properties':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/declaration-nested-properties',
-    'scss/dollar-variable-empty-line-before':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/dollar-variable-empty-line-before',
-    'scss/dollar-variable-pattern':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/dollar-variable-pattern',
-    'scss/double-slash-comment-empty-line-before':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/double-slash-comment-empty-line-before',
-    'scss/double-slash-comment-whitespace-inside':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/double-slash-comment-whitespace-inside',
-    'scss/percent-placeholder-pattern':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/percent-placeholder-pattern',
-  },
-  upgrade16: {
-    'scss/at-mixin-no-risky-nesting-selector':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-mixin-no-risky-nesting-selector',
-    'scss/at-root-no-redundant':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-root-no-redundant',
-    'scss/at-use-no-redundant-alias':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-use-no-redundant-alias',
-    'scss/block-no-redundant-nesting':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/block-no-redundant-nesting',
-    'scss/declaration-property-value-no-unknown':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/declaration-property-value-no-unknown',
-    'scss/function-calculation-no-interpolation':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/function-calculation-no-interpolation',
-    'scss/function-color-channel':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/function-color-channel',
-    'scss/no-duplicate-load-rules':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/no-duplicate-load-rules',
-    'scss/no-unused-private-members':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/no-unused-private-members',
-    'scss/property-no-unknown':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/property-no-unknown',
-  },
-  upgrade15: {
-    'media-query-no-invalid':
-      'https://stylelint.io/user-guide/rules/media-query-no-invalid',
-    'declaration-property-value-no-unknown':
-      'https://stylelint.io/user-guide/rules/declaration-property-value-no-unknown',
-    'media-feature-name-unit-allowed-list':
-      'https://stylelint.io/user-guide/rules/media-feature-name-unit-allowed-list',
-    'media-feature-name-value-no-unknown':
-      'https://stylelint.io/user-guide/rules/media-feature-name-value-no-unknown',
-    'no-unknown-custom-properties':
-      'https://stylelint.io/user-guide/rules/no-unknown-custom-properties',
-    'scss/at-use-no-unnamespaced':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-use-no-unnamespaced',
-    'scss/dollar-variable-no-namespaced-assignment':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/dollar-variable-no-namespaced-assignment',
-    'scss/function-disallowed-list':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/function-disallowed-list',
-    'scss/function-no-unknown':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/function-no-unknown',
-  },
-  upgrade14: {
-    'declaration-property-max-values':
-      'https://stylelint.io/user-guide/rules/declaration-property-max-values',
-    'color-hex-alpha': 'https://stylelint.io/user-guide/rules/color-hex-alpha/',
-    'comment-pattern': 'https://stylelint.io/user-guide/rules/comment-pattern/',
-    'rule-selector-property-disallowed-list':
-      'https://stylelint.io/user-guide/rules/rule-selector-property-disallowed-list/',
-    'selector-disallowed-list':
-      'https://stylelint.io/user-guide/rules/selector-disallowed-list/',
-  },
-  upgrade13: {
-    'scss/at-each-key-value-single-line':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-each-key-value-single-line',
-    'scss/at-function-named-arguments':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-function-named-arguments',
-    'scss/at-mixin-named-arguments':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/at-mixin-named-arguments',
-    'scss/comment-no-loud':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/comment-no-loud',
-    'scss/dimension-no-non-numeric-values':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/dimension-no-non-numeric-values',
-    'scss/dollar-variable-empty-line-after':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/dollar-variable-empty-line-after',
-    'scss/dollar-variable-first-in-block':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/dollar-variable-first-in-block',
-    'scss/function-color-relative':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/function-color-relative',
-    'scss/map-keys-quotes':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/map-keys-quotes',
-    'scss/media-feature-value-dollar-variable':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/media-feature-value-dollar-variable',
-    'scss/no-duplicate-dollar-variables':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/no-duplicate-dollar-variables',
-    'scss/selector-no-union-class-name':
-      'https://github.com/stylelint-scss/stylelint-scss/blob/master/src/rules/selector-no-union-class-name',
-    'order/properties-order':
-      'https://github.com/hudochenkov/stylelint-order/blob/master/rules/properties-order/README.md',
-  },
-};
+// Temporary upgrade queues. Add a version key such as upgrade19 with a map
+// from rule names to documentation URLs, then empty the queue after review.
+const toReviewUpgrades = {};
 
 const toReview = Object.values(toReviewUpgrades).flatMap((obj) =>
   Object.keys(obj),
 );
 
-const unusedRules = [
-  ...tooOpinionated,
-  ...overridenByOtherRule,
-  ...formatting,
-  ...toReview,
-].reduce((rules, rule) => {
-  rules[rule] = true;
-  return rules;
-}, {});
+// Register disabled rules so the coverage check can find them by name.
+// Explicit settings from index.js take precedence in the exported test config.
+const unusedRules = Object.fromEntries(
+  [
+    ...considerEnabling,
+    ...requiresProjectContext,
+    ...tooOpinionated,
+    ...overridenByOtherRule,
+    ...formatting,
+    ...toReview,
+  ].map((rule) => [rule, null]),
+);
 
 export default {
   ...config,
