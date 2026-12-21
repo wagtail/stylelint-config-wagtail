@@ -121,8 +121,7 @@ This may need to be done in a different order depending on whether dependency co
 
 - [ ] Review `devDependencies`, `dependencies`, and `peerDependencies` in `package.json` and check the resolved versions in the lockfile before the upgrade.
 - [ ] Uninstall the packages listed under `dependencies` with `npm uninstall <packages>` or `pnpm remove <packages>`.
-- [ ] Fetch the [stylelint-find-new-rules CHANGELOG](https://raw.githubusercontent.com/Donov4n/stylelint-find-new-rules/refs/heads/master/CHANGELOG.md) to check which version of this package is compatible with our target Stylelint version.
-- [ ] Install exact versions of Stylelint and stylelint-find-new-rules with `npm install --save-dev --save-exact stylelint@<version> stylelint-find-new-rules@<version>` or `pnpm add --save-dev --save-exact stylelint@<version> stylelint-find-new-rules@<version>`.
+- [ ] Install the exact version of Stylelint with `npm install --save-dev --save-exact stylelint@<version>` or `pnpm add --save-dev --save-exact stylelint@<version>`.
 - [ ] Fetch the CHANGELOGs of our dependencies, to check which versions of each package is compatible with our target Stylelint version, and any upgrade considerations we need to take into account.
   - [ ] Fetch the [stylelint-config-standard-scss CHANGELOG](https://raw.githubusercontent.com/stylelint-scss/stylelint-config-standard-scss/refs/heads/main/CHANGELOG.md).
   - [ ] Fetch the [stylelint-declaration-strict-value CHANGELOG](https://raw.githubusercontent.com/AndyOGo/stylelint-declaration-strict-value/refs/heads/master/CHANGELOG.md).

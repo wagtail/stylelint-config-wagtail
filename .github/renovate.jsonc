@@ -8,7 +8,6 @@
   "ignoreDeps": [
     // Updated in batches as part of new releases.
     "stylelint",
-    "stylelint-find-new-rules",
   ],
   // https://renovatebot.com/docs/configuration-options/#labels
   "labels": ["enhancement"],
@@ -43,11 +42,6 @@
       "packageNames": ["vite-plus"],
       "matchDepTypes": ["devDependencies"],
       "groupName": "vite-plus",
-      "automerge": true,
-    },
-    {
-      "packageNames": ["stylelint-find-new-rules"],
-      "groupName": "stylelint-find-new-rules",
       "automerge": true,
     },
     {

@@ -35,7 +35,7 @@
     "lint": "pnpm run lint:format && pnpm run lint:js && pnpm run lint:readme",
     "preflight": "pnpm run format && pnpm run lint && pnpm test",
     "test": "vp test run",
-    "test:rules": "stylelint-find-new-rules src/unused.mjs --unused --deprecated --invalid",
+    "test:rules": "node check-rules.mjs",
     "test:watch": "vp test watch",
     "write-rules": "node write-rules.mjs",
     "print-config": "stylelint --print-config .stylelintrc"
@@ -48,7 +48,6 @@
   },
   "devDependencies": {
     "stylelint": "^17.9.0",
-    "stylelint-find-new-rules": "^6.0.0",
     "vite-plus": "1.8.0"
   },
   "peerDependencies": {
