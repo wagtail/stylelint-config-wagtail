@@ -16,7 +16,6 @@ module.exports = {
       true,
       { ignoreShorthands: ['/margin/', '/padding/'] },
     ],
-    'declaration-block-single-line-max-declarations': 1,
     'declaration-property-value-allowed-list': {
       // Only allow logical values, and resets.
       'clear': ['both', 'none'],
@@ -166,6 +165,7 @@ module.exports = {
     'selector-type-no-unknown': true,
     'string-no-newline': true,
     'unit-no-unknown': true,
+    'value-no-invalid': true,
     'value-no-vendor-prefix': true,
   },
 };

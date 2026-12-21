@@ -60,6 +60,16 @@ const formatting = [
 ];
 
 const toReviewUpgrades = {
+  upgrade18: {
+    'at-charset-rule-no-invalid':
+      'https://stylelint.io/user-guide/rules/at-charset-rule-no-invalid',
+    'declaration-property-custom-property-allowed-list':
+      'https://stylelint.io/user-guide/rules/declaration-property-custom-property-allowed-list',
+    'value-type-custom-property-required-list':
+      'https://stylelint.io/user-guide/rules/value-type-custom-property-required-list',
+    'order/custom-properties-alphabetical-order':
+      'https://github.com/hudochenkov/stylelint-order/blob/master/rules/custom-properties-alphabetical-order/README.md',
+  },
   upgrade17: {
     'display-notation':
       'https://stylelint.io/user-guide/rules/display-notation',
@@ -120,8 +130,6 @@ const toReviewUpgrades = {
       'https://stylelint.io/user-guide/rules/selector-id-pattern',
     'selector-max-type':
       'https://stylelint.io/user-guide/rules/selector-max-type',
-    'selector-no-deprecated':
-      'https://stylelint.io/user-guide/rules/selector-no-deprecated',
     'selector-no-invalid':
       'https://stylelint.io/user-guide/rules/selector-no-invalid',
     'selector-no-unmatchable':

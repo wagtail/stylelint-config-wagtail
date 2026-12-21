@@ -18,9 +18,6 @@ export default {
     // Margin and padding longhands are intentionally ignored.
     code: '.foo { margin-top: 10px; margin-right: 10px; margin-bottom: 10px; margin-left: 10px; border-top-width: 1px; border-right-width: 1px; border-bottom-width: 1px; border-left-width: 1px; }',
   },
-  'declaration-block-single-line-max-declarations': {
-    code: '.foo { color: red; background: blue; }',
-  },
   'declaration-property-value-allowed-list': {
     code: '.foo { float: left; text-align: left; }',
   },
@@ -113,6 +110,9 @@ export default {
   },
   'unit-no-unknown': {
     code: '.foo { font-size: 10pxz; }',
+  },
+  'value-no-invalid': {
+    code: '.foo { width: calc(1px + 2); }',
   },
   'value-no-vendor-prefix': {
     code: '.foo { display: -webkit-box; }',

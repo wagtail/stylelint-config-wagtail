@@ -26,7 +26,7 @@ describe('config', () => {
         configFile: 'index.js',
       })
       .then((results) => {
-        expect(results.results[0].warnings.length).toBe(4);
+        expect(results.results[0].warnings.length).toBe(3);
       });
   });
 

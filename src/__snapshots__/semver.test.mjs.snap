@@ -3,6 +3,7 @@
 exports[`semver - should those tests break, consider releasing a new major version of the package > config contents 1`] = `
 {
   "annotation-no-unknown": null,
+  "at-charset-rule-no-invalid": null,
   "at-rule-descriptor-no-unknown": null,
   "at-rule-descriptor-value-no-unknown": null,
   "at-rule-empty-line-before": null,
@@ -46,9 +47,6 @@ exports[`semver - should those tests break, consider releasing a new major versi
   ],
   "declaration-block-no-shorthand-property-overrides": [
     true,
-  ],
-  "declaration-block-single-line-max-declarations": [
-    1,
   ],
   "declaration-no-important": [
     true,
@@ -348,6 +346,10 @@ exports[`semver - should those tests break, consider releasing a new major versi
   "selector-max-specificity": [
     "0,3,3",
   ],
+  "selector-no-deprecated": [
+    true,
+  ],
+  "selector-no-invalid": null,
   "selector-no-qualifying-type": [
     true,
     {
@@ -357,6 +359,7 @@ exports[`semver - should those tests break, consider releasing a new major versi
       ],
     },
   ],
+  "selector-no-unmatchable": null,
   "selector-pseudo-class-no-unknown": [
     true,
   ],
@@ -373,6 +376,9 @@ exports[`semver - should those tests break, consider releasing a new major versi
     true,
   ],
   "unit-no-unknown": [
+    true,
+  ],
+  "value-no-invalid": [
     true,
   ],
   "value-no-vendor-prefix": [

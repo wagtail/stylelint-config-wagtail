@@ -36,12 +36,6 @@ exports[`config > scenarios > declaration-block-no-redundant-longhand-properties
 ]
 `;
 
-exports[`config > scenarios > declaration-block-single-line-max-declarations 1`] = `
-[
-  "Too many declarations, maximum 1 (declaration-block-single-line-max-declarations)",
-]
-`;
-
 exports[`config > scenarios > declaration-no-important 1`] = `
 [
   "Disallowed !important (declaration-no-important)",
@@ -226,6 +220,12 @@ exports[`config > scenarios > string-no-newline 1`] = `
 exports[`config > scenarios > unit-no-unknown 1`] = `
 [
   "Unknown unit "pxz" (unit-no-unknown)",
+]
+`;
+
+exports[`config > scenarios > value-no-invalid 1`] = `
+[
+  "Invalid value "1px + 2", a number and a dimension or percentage cannot be added (value-no-invalid)",
 ]
 `;
 
