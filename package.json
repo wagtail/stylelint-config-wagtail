@@ -48,7 +48,7 @@
   },
   "devDependencies": {
     "stylelint": "^18.0.0",
-    "vite-plus": "1.8.0"
+    "vite-plus": "1.10.0"
   },
   "peerDependencies": {
     "stylelint": "^18.0.0"
